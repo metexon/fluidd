@@ -54,7 +54,8 @@ export const createState = (): LayoutState => {
     layouts: {
       home: {
         container1: [
-          { id: 'printer-status-card', enabled: true, collapsed: false }
+          { id: 'printer-status-card', enabled: true, collapsed: false },
+          { id: 'motion-card', enabled: true, collapsed: false }
         ],
         container2: [
           { id: 'extruders-card', enabled: true, collapsed: false },
@@ -85,6 +86,7 @@ export const createState = (): LayoutState => {
           { id: 'spoolman-card', enabled: true, collapsed: false },
           { id: 'mmu-card', enabled: true, collapsed: false },
           { id: 'camera-card', enabled: true, collapsed: false },
+          { id: 'motion-card', enabled: false, collapsed: false },
           { id: 'toolhead-card', enabled: true, collapsed: false },
           { id: 'macros-card', enabled: true, collapsed: false },
           { id: 'outputs-card', enabled: true, collapsed: false },

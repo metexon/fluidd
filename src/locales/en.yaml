@@ -656,6 +656,7 @@ app:
       login: Login
       macros: Macros
       metrics_explorer: Metrics Explorer
+      motion: Motion
       not_found: 404 Not Found
       other_files: Other Files
       pending_configuration_changes: Pending Configuration Changes
@@ -894,6 +895,9 @@ app:
       toolhead_move_distances: Toolhead distance values
       toolhead_xy_move_distances: Toolhead XY distance values
       toolhead_z_move_distances: Toolhead Z distance values
+      motion_xy_move_distances: Motion XY distance values
+      motion_z_move_distances: Motion Z distance values
+      motion_print_z_adjust_distances: Motion print Z adjustment values
       type: Type
       unit: Unit
       warn_on_cpu_throttled: Warn if CPU throttling is detected
@@ -938,6 +942,7 @@ app:
         calculated
       diagnostics_performance: '[BETA] Logging diagnostics info may impact performance'
       gcode_coords: Use GCode position instead of toolhead position on dashboard
+      motion_print_z_adjust_distances: Add "SET_GCODE_OFFSET Z=0 MOVE=0" to the start of your print-start macro to reset the adjustment for each print.
       keyboard_shortcuts: >-
         [BETA] Enable and press '?' to view the list of available keyboard shortcuts
       show_manual_probe_dialog_automatically: Automatically shows helper dialog

@@ -38,6 +38,7 @@ import StateMixin from '@/mixins/state'
 import PrinterStatusCard from '@/components/widgets/status/PrinterStatusCard.vue'
 import JobsCard from '@/components/widgets/jobs/JobsCard.vue'
 import ToolheadCard from '@/components/widgets/toolhead/ToolheadCard.vue'
+import MotionCard from '@/components/widgets/motion/MotionCard.vue'
 import TemperatureCard from '@/components/widgets/thermals/TemperatureCard.vue'
 import CameraCard from '@/components/widgets/camera/CameraCard.vue'
 import MacrosCard from '@/components/widgets/macros/MacrosCard.vue'
@@ -64,6 +65,7 @@ import type Sortable from 'sortablejs'
     PrinterStatusCard,
     JobsCard,
     ToolheadCard,
+    MotionCard,
     MacrosCard,
     TemperatureCard,
     CameraCard,

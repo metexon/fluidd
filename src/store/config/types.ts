@@ -113,6 +113,9 @@ export interface GeneralConfig {
   toolheadMoveDistances: number[];
   toolheadXYMoveDistances: number[];
   toolheadZMoveDistances: number[];
+  motionXYMoveDistances: number[];
+  motionZMoveDistances: number[];
+  motionPrintZAdjustDistances: number[];
   toolheadCircleXYMoveDistances: number[];
   toolheadCircleZMoveDistances: number[];
   toolheadCircleXYHomingEnabled: boolean;

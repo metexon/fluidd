@@ -11,7 +11,7 @@
       >
         <v-text-field
           v-model.number="extrudeLength"
-          :disabled="!klippyReady || !activeExtruder"
+          :disabled="!klippyReady || printerPrinting || !activeExtruder"
           :rules="[
             $rules.required,
             $rules.numberValid,
@@ -30,7 +30,7 @@
       </v-col>
       <v-col cols="6">
         <app-btn
-          :disabled="!klippyReady || !extruderReady || extruderDisconnected || !valid"
+          :disabled="!klippyReady || printerPrinting || !extruderReady || extruderDisconnected || !valid"
           block
           @click="retract"
         >
@@ -54,7 +54,7 @@
       >
         <v-text-field
           v-model.number="extrudeSpeed"
-          :disabled="!klippyReady || !activeExtruder"
+          :disabled="!klippyReady || printerPrinting || !activeExtruder"
           :rules="[
             $rules.required,
             $rules.numberValid,
@@ -73,7 +73,7 @@
       </v-col>
       <v-col cols="6">
         <app-btn
-          :disabled="!klippyReady || !extruderReady || extruderDisconnected || !valid"
+          :disabled="!klippyReady || printerPrinting || !extruderReady || extruderDisconnected || !valid"
           block
           @click="extrude"
         >

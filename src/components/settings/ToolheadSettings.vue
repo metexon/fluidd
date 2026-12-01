@@ -221,6 +221,81 @@
         <v-divider />
       </template>
 
+      <app-setting :title="$t('app.setting.label.motion_xy_move_distances')">
+        <v-combobox
+          ref="motionXYMoveDistances"
+          v-model="motionXYMoveDistances"
+          filled
+          dense
+          hide-selected
+          hide-details="auto"
+          suffix="mm"
+          multiple
+          small-chips
+          append-icon=""
+          deletable-chips
+          :rules="[
+            $rules.lengthGreaterThanOrEqual(1),
+            $rules.lengthLessThanOrEqual(3),
+            $rules.numberArrayValid,
+            $rules.numberArrayGreaterThan(0)
+          ]"
+        />
+      </app-setting>
+
+      <v-divider />
+
+      <app-setting :title="$t('app.setting.label.motion_z_move_distances')">
+        <v-combobox
+          ref="motionZMoveDistances"
+          v-model="motionZMoveDistances"
+          filled
+          dense
+          hide-selected
+          hide-details="auto"
+          suffix="mm"
+          multiple
+          small-chips
+          append-icon=""
+          deletable-chips
+          :rules="[
+            $rules.lengthGreaterThanOrEqual(1),
+            $rules.lengthLessThanOrEqual(3),
+            $rules.numberArrayValid,
+            $rules.numberArrayGreaterThan(0)
+          ]"
+        />
+      </app-setting>
+
+      <v-divider />
+
+      <app-setting
+        :title="$t('app.setting.label.motion_print_z_adjust_distances')"
+        :sub-title="$t('app.setting.tooltip.motion_print_z_adjust_distances')"
+      >
+        <v-combobox
+          ref="motionPrintZAdjustDistances"
+          v-model="motionPrintZAdjustDistances"
+          filled
+          dense
+          hide-selected
+          hide-details="auto"
+          suffix="mm"
+          multiple
+          small-chips
+          append-icon=""
+          deletable-chips
+          :rules="[
+            $rules.lengthGreaterThanOrEqual(1),
+            $rules.lengthLessThanOrEqual(3),
+            $rules.numberArrayValid,
+            $rules.numberArrayGreaterThan(0)
+          ]"
+        />
+      </app-setting>
+
+      <v-divider />
+
       <app-setting :title="$t('app.setting.label.default_toolhead_xy_speed')">
         <app-text-field
           :value="defaultToolheadXYSpeed"
@@ -416,6 +491,15 @@ export default class ToolHeadSettings extends Mixins(ToolheadMixin) {
   @Ref('toolheadCircleZMoveDistances')
   readonly toolheadCircleZMoveDistancesElement!: VCombobox
 
+  @Ref('motionXYMoveDistances')
+  readonly motionXYMoveDistancesElement!: VCombobox
+
+  @Ref('motionZMoveDistances')
+  readonly motionZMoveDistancesElement!: VCombobox
+
+  @Ref('motionPrintZAdjustDistances')
+  readonly motionPrintZAdjustDistancesElement!: VCombobox
+
   @Ref('zAdjustValues')
   readonly zAdjustValuesElement!: VCombobox
 
@@ -602,6 +686,54 @@ export default class ToolHeadSettings extends Mixins(ToolheadMixin) {
 
     this.$typedDispatch('config/saveByPath', {
       path: 'uiSettings.general.toolheadZMoveDistances',
+      value: [...new Set(value.map(Number))].sort((a, b) => a - b),
+      server: true
+    })
+  }
+
+  get motionXYMoveDistances (): number[] {
+    return this.$typedState.config.uiSettings.general.motionXYMoveDistances
+  }
+
+  set motionXYMoveDistances (value: (number | string)[]) {
+    if (!this.motionXYMoveDistancesElement.validate(true)) {
+      return
+    }
+
+    this.$typedDispatch('config/saveByPath', {
+      path: 'uiSettings.general.motionXYMoveDistances',
+      value: [...new Set(value.map(Number))].sort((a, b) => a - b),
+      server: true
+    })
+  }
+
+  get motionZMoveDistances (): number[] {
+    return this.$typedState.config.uiSettings.general.motionZMoveDistances
+  }
+
+  set motionZMoveDistances (value: (number | string)[]) {
+    if (!this.motionZMoveDistancesElement.validate(true)) {
+      return
+    }
+
+    this.$typedDispatch('config/saveByPath', {
+      path: 'uiSettings.general.motionZMoveDistances',
+      value: [...new Set(value.map(Number))].sort((a, b) => a - b),
+      server: true
+    })
+  }
+
+  get motionPrintZAdjustDistances (): number[] {
+    return this.$typedState.config.uiSettings.general.motionPrintZAdjustDistances
+  }
+
+  set motionPrintZAdjustDistances (value: (number | string)[]) {
+    if (!this.motionPrintZAdjustDistancesElement.validate(true)) {
+      return
+    }
+
+    this.$typedDispatch('config/saveByPath', {
+      path: 'uiSettings.general.motionPrintZAdjustDistances',
       value: [...new Set(value.map(Number))].sort((a, b) => a - b),
       server: true
     })
