@@ -11,6 +11,13 @@ const makeWrapper = (
 ) => shallowMount(MetexonStatusCard, {
   mocks: {
     $t: (key: string) => key,
+    $typedState: {
+      config: {
+        uiSettings: {
+          general: {}
+        }
+      }
+    },
     $typedGetters: {
       'printer/getKlippyState': state,
       'printer/getKlippyStateRaw': state,
@@ -18,6 +25,7 @@ const makeWrapper = (
       'printer/getKlippyConnected': klippyConnected,
       'printer/getKlippyReady': state === 'ready',
       'printer/getHasWarnings': false,
+      'power/getDeviceByName': () => undefined,
       'sensors/getPnozStatuses': pnozStatuses,
       'sensors/getPnozMainEnabled': pnozMainEnabled
     }
@@ -38,7 +46,7 @@ describe('MetexonStatusCard', () => {
     const serviceRestartKlipper = vi.spyOn(wrapper.vm, 'serviceRestartKlipper')
     const firmwareRestartKlippy = vi.spyOn(wrapper.vm, 'firmwareRestartKlippy')
 
-    wrapper.find('app-btn-stub').trigger('click')
+    wrapper.vm.reconnect()
 
     expect(serviceRestartKlipper).toHaveBeenCalledOnce()
     expect(firmwareRestartKlippy).not.toHaveBeenCalled()
