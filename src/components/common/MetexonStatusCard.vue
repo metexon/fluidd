@@ -19,12 +19,12 @@
                 color="primary"
                 :disabled="printerPrinting"
                 v-on="on"
-                @click="firmwareRestartKlippy"
+                @click="reconnect"
               >
                 {{ $t('app.general.btn.reconnect') }}
               </app-btn>
             </template>
-            <span>{{ $t('app.general.tooltip.reload_restart_klipper') }}</span>
+            <span>{{ $t(reconnectTooltip) }}</span>
           </v-tooltip>
         </v-col>
         <v-col
@@ -119,6 +119,20 @@ export default class MetexonStatusCard extends Mixins(StateMixin, ServicesMixin)
 
   get showReconnect (): boolean {
     return !this.klippyReady && this.pnozMainEnabled && !this.pnozHasError
+  }
+
+  get reconnectTooltip (): string {
+    return this.klippyConnected
+      ? 'app.general.tooltip.reload_restart_klipper'
+      : 'app.general.tooltip.restart_klipper'
+  }
+
+  reconnect () {
+    if (this.klippyConnected) {
+      this.firmwareRestartKlippy()
+    } else {
+      this.serviceRestartKlipper()
+    }
   }
 
   get cardIcon (): string {

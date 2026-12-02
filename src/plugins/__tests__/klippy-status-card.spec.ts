@@ -6,7 +6,8 @@ const makeWrapper = (
   state: Moonraker.Server.KlippyState,
   message: string,
   pnozStatuses: PnozStatus[] = [],
-  pnozMainEnabled = true
+  pnozMainEnabled = true,
+  klippyConnected = true
 ) => shallowMount(MetexonStatusCard, {
   mocks: {
     $t: (key: string) => key,
@@ -14,7 +15,7 @@ const makeWrapper = (
       'printer/getKlippyState': state,
       'printer/getKlippyStateRaw': state,
       'printer/getKlippyStateMessage': message,
-      'printer/getKlippyConnected': true,
+      'printer/getKlippyConnected': klippyConnected,
       'printer/getKlippyReady': state === 'ready',
       'printer/getHasWarnings': false,
       'sensors/getPnozStatuses': pnozStatuses,
@@ -32,6 +33,18 @@ const makeWrapper = (
 })
 
 describe('MetexonStatusCard', () => {
+  it('restarts the Klipper service when firmware restart is unavailable', () => {
+    const wrapper = makeWrapper('disconnected', 'Klippy not connected.', [], true, false)
+    const serviceRestartKlipper = vi.spyOn(wrapper.vm, 'serviceRestartKlipper')
+    const firmwareRestartKlippy = vi.spyOn(wrapper.vm, 'firmwareRestartKlippy')
+
+    wrapper.find('app-btn-stub').trigger('click')
+
+    expect(serviceRestartKlipper).toHaveBeenCalledOnce()
+    expect(firmwareRestartKlippy).not.toHaveBeenCalled()
+    expect(wrapper.text()).toContain('app.general.tooltip.restart_klipper')
+  })
+
   it('shows startup as informational progress', () => {
     const wrapper = makeWrapper('startup', 'Connecting to MCU 7 of 19: z_mini_6')
 
