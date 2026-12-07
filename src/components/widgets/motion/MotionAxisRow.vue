@@ -15,10 +15,7 @@
         block
         @click="moveBy(-distance)"
       >
-        <v-icon x-small>
-          $left
-        </v-icon>
-        {{ distance }}
+        -{{ distance }}
       </app-btn>
     </td>
 
@@ -58,10 +55,7 @@
         block
         @click="moveBy(distance)"
       >
-        {{ distance }}
-        <v-icon x-small>
-          $right
-        </v-icon>
+        +{{ distance }}
       </app-btn>
     </td>
 
@@ -212,12 +206,20 @@ export default class MotionAxisRow extends Mixins(StateMixin, ToolheadMixin) {
 <style lang="scss" scoped>
 .motion-axis-row > td {
   padding: 0 2px;
-  vertical-align: middle;
+  vertical-align: top;
+}
+
+.motion-axis-row + .motion-axis-row > td {
+  padding-top: 6px;
 }
 
 .motion-axis-z-row > td {
   height: 60px;
-  vertical-align: top;
+}
+
+.motion-axis-button-cell > .v-btn,
+.motion-axis-home > .v-btn {
+  margin-top: 6px;
 }
 
 .motion-axis-button-cell {
